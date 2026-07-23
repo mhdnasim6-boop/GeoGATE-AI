@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Pytest
+.pytest_cache/
+
+# Mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# ChromaDB
+data/chroma/
+
+# SQLite Database
+data/geogate.db
+
+# Generated Images
+*.png
+*.jpg
+*.jpeg
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Temporary Files
+*.tmp
+
+# User resources
+resources/*
+!resources/.gitkeep
+!resources/README.md
+
+# Runtime uploads
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Runtime data
+data/chroma/
+data/geogate_ai.db
+data/figures/
