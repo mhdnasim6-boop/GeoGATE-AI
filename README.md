@@ -79,3 +79,9 @@ streamlit run app.py
 
 ## Production Deployment
 Please refer to the [Deployment Guide](docs/deployment_guide.md) for running the stack with Docker Compose.
+
+<img width="2874" height="1714" alt="image" src="https://github.com/user-attachments/assets/d21b4117-99c9-4797-8658-d19635e1833d" />
+<img width="2880" height="1722" alt="image" src="https://github.com/user-attachments/assets/c4fd9386-c7e2-49b2-8e36-4119bb7dd1c0" />
+<img width="2878" height="1720" alt="image" src="https://github.com/user-attachments/assets/9f914ad0-c99d-4479-a4c1-44091477e775" />
+
+
