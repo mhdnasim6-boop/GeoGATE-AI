@@ -1,1 +1,0 @@
-"""GeoGATE AI application package."""

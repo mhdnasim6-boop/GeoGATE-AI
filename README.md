@@ -1,87 +1,105 @@
 # GeoGATE AI
 
-GeoGATE AI is an intelligent, grounded RAG (Retrieval-Augmented Generation) assistant tailored specifically for the GATE Geology curriculum. By combining state-of-the-art vector search (ChromaDB) with robust keyword search (BM25), it reliably answers queries while maintaining 100% adherence to ingested textbooks.
+Ask GATE Geology questions and get answers from your own PDFs, with page numbers. If the answer is not in
+your PDFs, it says so.
 
-Beyond Q&A, GeoGATE AI operates as an active tutor, generating mock quizzes, interactive flashcards, and comprehensive chapter summaries based solely on the official study material.
+Built with Python, ChromaDB, BM25, Sentence Transformers, Ollama, DeepEval and Streamlit. It runs on your own
+computer and needs no API key.
 
-## Features
-
-- **Grounded Q&A**: Every answer includes the source book, chapter, page number, and confidence score. If information is missing, the AI strictly declines to answer.
-- **Tutor Module**: Dynamic MCQ mock tests, flashcards, and revision notes generated from retrieved study material.
-- **Visual Learning**: Automatically extracts and displays educational diagrams and textbook figures alongside responses.
-- **Auto-Indexing**: Simply drop your PDFs, DOCXs, PPTXs, and TXTs into the `resources/` folder. The system will automatically chunk, embed, and index them into ChromaDB on startup.
-- **Hybrid Search**: Fuses Semantic Vector Search (BAAI/bge) with traditional keyword search (BM25), then reranks the results for maximum accuracy.
-- **Ollama Integration**: Natively supports local, privacy-first LLMs like `qwen2.5:3b` or `llama3.1:8b` via Ollama.
-
-## Documentation Overview
-
-Our documentation is split into targeted guides:
-
-- [Deployment Guide](docs/deployment_guide.md): Instructions for hosting GeoGATE AI on Linux servers using Docker Compose.
-- [Architecture](docs/architecture.md): High-level system design diagram and component explanations.
-- [API Documentation](docs/api_documentation.md): Endpoints, authentication details, and error handling for the FastAPI backend.
-- [Developer Guide](docs/developer_guide.md): Environment setup, testing, and contribution instructions for developers.
-
-## Quick Start (Local Development)
-
-### Prerequisites
-- Python 3.12+
-- [Ollama](https://ollama.com/) (Required for local LLM generation)
-
-### Installation
-1. Clone the repository.
-2. Install dependencies: `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` (or `.env.production.example` to `.env.production`)
-
-### Local LLM Setup
-GeoGATE AI uses Ollama to run the reasoning engine locally. By default, it uses `qwen2.5:3b` for efficient local development on resource-constrained hardware (e.g., M1 Mac with 8 GB RAM).
-
-1. Install Ollama and start the service.
-2. Pull the default model:
-```bash
-ollama pull qwen2.5:3b
+```mermaid
+flowchart TD
+    P([Your PDFs]) --> C[1. Split into chunks, keeping page numbers]
+    C --> V[(ChromaDB: embeddings)]
+    C --> K[(BM25: keywords)]
+    Q([Question]) --> S1[2. Search by meaning: top 10]
+    Q --> S2[2. Search by keyword: top 10]
+    V --> S1
+    K --> S2
+    S1 --> B{3. Chunks found by both?}
+    S2 --> B
+    B -->|none| R([Not in your study material])
+    B -->|yes| RR[4. Re-rank with RRF, keep the top 5]
+    RR --> L[5. LLM answers from these chunks only]
+    L --> A([Answer with pages])
+    L -->|answer not in chunks| R
 ```
 
-To use a larger model like `llama3.1:8b`, set `OLLAMA_MODEL=llama3.1:8b` in your `.env` file and pull the corresponding model:
+## Run it
+
+Needs Python 3.11 or newer and [Ollama](https://ollama.com).
+
 ```bash
-ollama pull llama3.1:8b
-```
-
-## Configuration
-
-All runtime settings come from environment variables. Copy `.env.example` to `.env`; values in the operating-system environment take precedence, which lets the same source tree run in development and production without code changes. GeoGATE AI uses the `.env.example` defaults when a variable is absent.
-
-Change the Ollama model by setting `OLLAMA_MODEL`, then pull that exact model before starting the app. For example, use `OLLAMA_MODEL=llama3.1:8b` and run `ollama pull llama3.1:8b`. Set `OLLAMA_URL` when Ollama runs on another host, and set `OLLAMA_TIMEOUT` for slower hardware.
-
-Change the embedding model with `EMBEDDING_MODEL_NAME` and the reranker with `RERANKER_MODEL_NAME`. The startup check loads the selected embedding model so an invalid or unavailable model is reported before indexing or chat starts.
-
-Tune retrieval through `TOP_K` (the number of results returned) and `SIMILARITY_THRESHOLD` (the minimum relevance score from `0` to `1`). These settings are read centrally and retain the prior `RETRIEVAL_TOP_K` and `RETRIEVAL_MINIMUM_RELEVANCE_SCORE` names for existing installations.
-
-Relocate study materials with `RESOURCES_DIR`. Relative paths are resolved from the project root; absolute paths are also supported. `CHROMA_DIR` and `SQLITE_DB` similarly relocate persistent vector and SQLite storage.
-
-For separate development and production models, keep environment-specific files outside version control, for example `.env.development` with `qwen2.5:3b` and `.env.production` with `llama3.1:8b`, then inject the appropriate values when starting the process or container. Pull each configured Ollama model on the machine that runs it.
-
-The full variable reference, defaults, examples, legacy aliases, and startup-check fixes are in [Configuration Reference](docs/configuration.md).
-
-### Adding Study Materials
-1. Place any supported documents (PDF, DOCX, PPTX, TXT) into the `resources/` folder.
-2. The application will automatically detect and index them upon starting.
-
-### Running the Application
-To run the full stack locally:
-```bash
-# Terminal 1: Start the Backend API
-uvicorn main:app --reload
-
-# Terminal 2: Start the Frontend UI
+ollama pull qwen3:4b-instruct
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Production Deployment
-Please refer to the [Deployment Guide](docs/deployment_guide.md) for running the stack with Docker Compose.
+A short sample PDF is included. Add your own in the app, or put them in `resources/`. Git ignores them.
+To use another Ollama model, set `OLLAMA_MODEL`.
 
-<img width="2874" height="1714" alt="image" src="https://github.com/user-attachments/assets/d21b4117-99c9-4797-8658-d19635e1833d" />
-<img width="2880" height="1722" alt="image" src="https://github.com/user-attachments/assets/c4fd9386-c7e2-49b2-8e36-4119bb7dd1c0" />
-<img width="2878" height="1720" alt="image" src="https://github.com/user-attachments/assets/9f914ad0-c99d-4479-a4c1-44091477e775" />
+## Files
 
+| File | What it does |
+|---|---|
+| `rag.py` | The whole pipeline: read, chunk, search, re-rank, answer |
+| `app.py` | The chat screen |
+| `evaluate.py` | Measures search, answers and refusals |
+| `goldens.json` | The test questions, with pages and ideal answers |
+| `evaluate_deepeval.py` | Scores the pipeline on five RAG metrics |
+| `test_rag.py` | Quick tests that need no LLM |
 
+## Design choices
+
+- **Two searches, and only the common chunks are kept.** Meaning search always returns something, even for an
+  unrelated question. Requiring a keyword match as well filters out most of that.
+- **The common chunks are re-ranked with Reciprocal Rank Fusion (RRF).** Each search gives a chunk
+  `1 / (60 + its position)`, and the two are added. It needs no extra model, and every position can be checked by hand.
+- **Two chances to refuse.** If no chunk is common, the LLM is never called. If the chunks do not hold the
+  answer, the prompt tells the LLM to say so.
+- **Sources come from the app, not the LLM.** The LLM only writes excerpt numbers like [1]. The app matches them to
+  the book and page.
+- **Follow-up questions are rewritten first**, so "how does it form?" can be searched.
+
+## Results
+
+`python evaluate.py`, with `qwen3:4b-instruct`, on the sample notes (24 pages, one topic each):
+
+| Check | Result |
+|---|---|
+| Right page among the chunks sent to the LLM | 24/24 |
+| Answered, citing the right page | 24/24 |
+| Refused when the answer is not in the notes | 10/10 (5 by search, 5 by the LLM) |
+
+| Search method | Right page found |
+|---|---|
+| Meaning only, top 5 | 23/24 |
+| Keyword only, top 5 | 24/24 |
+| Common to both, in meaning order, up to 5 | 23/24 |
+| Common to both, re-ranked, up to 5 | 24/24, with 2.8 chunks on average |
+
+`python evaluate_deepeval.py` scores the same 24 questions with DeepEval:
+
+| Metric | Score | What it asks |
+|---|---|---|
+| Contextual recall | 0.98 | Do the chunks hold everything in the ideal answer? |
+| Contextual precision | 0.97 | Are the useful chunks ranked first? |
+| Contextual relevancy | 0.48 | How much of the retrieved text is about the question? |
+| Faithfulness | 0.99 | Does the answer avoid contradicting the chunks? |
+| Answer relevancy | 0.94 | Does the answer stay on the question? |
+
+The judge was the same local model that writes the answers, so its verdicts on low scores were also checked by
+hand. DeepEval gave 0.99 for contextual precision. It is shown as 0.97 because the judge marked one unrelated chunk
+as useful. Contextual relevancy is low because a chunk covers a whole topic and a question needs about one sentence.
+After re-ranking was added, only the 3 questions whose chunks changed were scored again.
+
+One run, December 2026. The sample notes and questions were written for this project and are small, so
+expect lower scores on real textbooks. RRF was chosen after seeing results on these same questions. "Citing the right page" does not check every word of the answer.
+
+## Limits
+
+- A chunk that only one search finds is dropped. A question worded very differently from the book can be missed.
+- Scanned PDFs need OCR first. The app flags them.
+- Tables, diagrams and equations are not understood.
+- The LLM can still make mistakes, so check the page.

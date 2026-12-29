@@ -1,0 +1,136 @@
+{
+  "answerable": [
+    {
+      "question": "What is a porphyritic texture?",
+      "page": 1,
+      "ideal_answer": "A porphyritic texture has large phenocrysts in a finer groundmass. It records two stages of cooling."
+    },
+    {
+      "question": "Which mineral crystallises first in the discontinuous branch?",
+      "page": 2,
+      "ideal_answer": "Olivine crystallises first in the discontinuous branch."
+    },
+    {
+      "question": "How does loose sediment turn into rock?",
+      "page": 3,
+      "ideal_answer": "Loose sediment becomes rock by lithification. Lithification includes compaction and cementation. Common cements are silica, calcite and iron oxide."
+    },
+    {
+      "question": "Which structure is typical of turbidity currents?",
+      "page": 4,
+      "ideal_answer": "Graded bedding is typical of turbidity currents. In graded bedding, grain size decreases upwards."
+    },
+    {
+      "question": "What does shale become as metamorphic grade increases?",
+      "page": 5,
+      "ideal_answer": "With rising grade, shale becomes slate, then phyllite, then schist, then gneiss."
+    },
+    {
+      "question": "Which facies forms at high pressure and low temperature?",
+      "page": 6,
+      "ideal_answer": "Blueschist facies forms at high pressure and low temperature. It is marked by glaucophane. It forms in subduction zones."
+    },
+    {
+      "question": "What is an isograd?",
+      "page": 7,
+      "ideal_answer": "An isograd is a line on a map joining the first appearance of an index mineral."
+    },
+    {
+      "question": "What is the hardness of topaz?",
+      "page": 8,
+      "ideal_answer": "Topaz has a hardness of 8 on the Mohs scale."
+    },
+    {
+      "question": "What are the cleavage angles of amphiboles?",
+      "page": 9,
+      "ideal_answer": "Amphiboles have cleavage near 56 and 124 degrees."
+    },
+    {
+      "question": "Are the oldest rocks at the centre of an anticline?",
+      "page": 10,
+      "ideal_answer": "Yes. An anticline has the oldest rocks in its core."
+    },
+    {
+      "question": "Which way does the hanging wall move in a normal fault?",
+      "page": 11,
+      "ideal_answer": "In a normal fault the hanging wall moves down. This happens because of extension."
+    },
+    {
+      "question": "What separates sedimentary rock from older igneous rock?",
+      "page": 12,
+      "ideal_answer": "A nonconformity separates sedimentary rock from older igneous or metamorphic rock."
+    },
+    {
+      "question": "How did the Himalaya form?",
+      "page": 13,
+      "ideal_answer": "The Himalaya formed by collision between the Indian and Eurasian plates."
+    },
+    {
+      "question": "How deep is the Gutenberg discontinuity?",
+      "page": 14,
+      "ideal_answer": "The Gutenberg discontinuity is at a depth of about 2900 km."
+    },
+    {
+      "question": "Which earthquake waves cause the most damage?",
+      "page": 15,
+      "ideal_answer": "Surface waves usually cause the most damage. They are called Love and Rayleigh waves."
+    },
+    {
+      "question": "What is the order of layers in an ophiolite?",
+      "page": 16,
+      "ideal_answer": "From bottom to top the sequence is mantle peridotite, layered gabbro, sheeted dykes, pillow basalt and deep-sea sediments."
+    },
+    {
+      "question": "How far back can radiocarbon be used?",
+      "page": 17,
+      "ideal_answer": "Carbon-14 dating is useful only up to about 50,000 years. Carbon-14 has a half-life of about 5730 years."
+    },
+    {
+      "question": "What is Walther's law?",
+      "page": 18,
+      "ideal_answer": "Walther's law says that facies found next to each other sideways also follow each other vertically in a conformable sequence."
+    },
+    {
+      "question": "What makes a good index fossil?",
+      "page": 19,
+      "ideal_answer": "A good index fossil lived for a short time. It was widespread. It is easy to identify."
+    },
+    {
+      "question": "Which formation contains most Indian coal?",
+      "page": 20,
+      "ideal_answer": "The Barakar Formation holds most of India's coal."
+    },
+    {
+      "question": "When did the Deccan Traps erupt?",
+      "page": 21,
+      "ideal_answer": "The Deccan Traps erupted about 66 million years ago. This was close to the boundary between the Cretaceous and the Palaeogene."
+    },
+    {
+      "question": "How does bauxite form?",
+      "page": 22,
+      "ideal_answer": "Bauxite is a residual deposit formed by intense tropical weathering."
+    },
+    {
+      "question": "Why does clay hold water but not let it through?",
+      "page": 23,
+      "ideal_answer": "Clay has high porosity, so it holds water. Clay has low permeability, so it does not let water flow through."
+    },
+    {
+      "question": "What is left behind when a meander is cut off?",
+      "page": 24,
+      "ideal_answer": "A cut-off meander leaves an oxbow lake."
+    }
+  ],
+  "not_in_notes": [
+    "Who won the 2022 football world cup?",
+    "How do I cook biryani?",
+    "What is the capital of Australia?",
+    "How does photosynthesis work?",
+    "Who wrote Hamlet?",
+    "What is the chemical formula of kaolinite?",
+    "How are drumlins formed?",
+    "What is the age of the Aravalli Supergroup?",
+    "What is the half-life of rubidium-87?",
+    "Which Indian state produces the most gold?"
+  ]
+}
