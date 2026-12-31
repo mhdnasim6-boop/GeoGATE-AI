@@ -3,7 +3,7 @@
 Ask GATE Geology questions and get answers from your own PDFs, with page numbers. If the answer is not in
 your PDFs, it says so.
 
-Built with Python, ChromaDB, BM25, Sentence Transformers, Ollama, DeepEval and Streamlit. It runs on your own
+Built with Python, ChromaDB, BM25, Sentence Transformers, Ollama, FastAPI, DeepEval and Streamlit. It runs on your own
 computer and needs no API key.
 
 ```mermaid
@@ -39,16 +39,29 @@ streamlit run app.py
 A short sample PDF is included. Add your own in the app, or put them in `resources/`. Git ignores them.
 To use another Ollama model, set `OLLAMA_MODEL`.
 
+For the tests and evaluation, also run `pip install -r requirements-dev.txt`.
+
+### As an API
+
+```bash
+uvicorn api:app
+curl localhost:8000/ask -H "Content-Type: application/json" -d '{"question": "What is an isograd?"}'
+```
+
+It returns the answer and its sources, with book and page. `GET /health` shows that it is running, and
+http://localhost:8000/docs lists everything. There is no login, so do not open it to the internet as it is.
+
 ## Files
 
 | File | What it does |
 |---|---|
 | `rag.py` | The whole pipeline: read, chunk, search, re-rank, answer |
 | `app.py` | The chat screen |
+| `api.py` | The same pipeline as a web API |
 | `evaluate.py` | Measures search, answers and refusals |
 | `goldens.json` | The test questions, with pages and ideal answers |
 | `evaluate_deepeval.py` | Scores the pipeline on five RAG metrics |
-| `test_rag.py` | Quick tests that need no LLM |
+| `test_rag.py`, `test_api.py` | Quick tests that need no LLM |
 
 ## Design choices
 
